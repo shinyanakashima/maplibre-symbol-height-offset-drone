@@ -9,6 +9,7 @@
   --danger: #c92a2a;
   --ok: #2b8a3e;
   --panel-w: 380px;
+  --banner-h: 0px;
   font-family: system-ui, -apple-system, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic UI', sans-serif;
   color: var(--fg);
   font-size: 14px;
@@ -63,7 +64,7 @@ select {
 /* ---------- top bar ---------- */
 .topbar {
   position: fixed;
-  top: 10px;
+  top: calc(10px + var(--banner-h));
   left: 10px;
   right: 60px;
   display: flex;
@@ -103,7 +104,7 @@ select {
 /* ---------- panel ---------- */
 .panel {
   position: fixed;
-  top: 72px;
+  top: calc(72px + var(--banner-h));
   left: 10px;
   bottom: 96px;
   width: var(--panel-w);
@@ -356,7 +357,7 @@ pre.code {
 /* ---------- map tools ---------- */
 .map-tools {
   position: fixed;
-  top: 72px;
+  top: calc(72px + var(--banner-h));
   right: 56px;
   display: flex;
   flex-direction: column;
@@ -491,7 +492,7 @@ pre.code {
 .toast {
   position: fixed;
   left: 50%;
-  top: 72px;
+  top: calc(72px + var(--banner-h));
   transform: translateX(-50%);
   background: var(--fg);
   color: #fff;
@@ -545,7 +546,7 @@ pre.code {
   }
 
   .map-tools {
-    top: 116px;
+    top: calc(116px + var(--banner-h));
     right: 50px;
   }
 
@@ -603,5 +604,61 @@ pre.code {
 
   .maplibregl-ctrl-bottom-right {
     bottom: 42vh;
+  }
+}
+
+/* ---------- サンプル表示中の注意帯 ---------- */
+body.has-banner {
+  --banner-h: 36px;
+}
+
+.sample-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  min-height: 36px;
+  z-index: 20;
+  background: #c92a2a;
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  text-align: center;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+.sample-banner[hidden] {
+  display: none;
+}
+
+.sample-banner .short {
+  display: none;
+}
+
+body.has-banner .maplibregl-ctrl-top-right {
+  top: var(--banner-h);
+}
+
+@media (max-width: 760px) {
+  body.has-banner {
+    --banner-h: 52px;
+  }
+
+  .sample-banner {
+    min-height: 52px;
+    font-size: 12px;
+  }
+
+  .sample-banner .long {
+    display: none;
+  }
+
+  .sample-banner .short {
+    display: inline;
   }
 }

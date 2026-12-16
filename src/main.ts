@@ -100,6 +100,9 @@ async function loadKmz(data: ArrayBuffer, name: string, sample: SampleEntry | nu
     const mission = await parseKmz(data, name);
     state.mission = mission;
     state.sample = sample;
+    // サンプル（架空の計画）を表示している間は、実際の飛行場所ではないことを赤帯で示す
+    $('#sample-banner').hidden = sample === null;
+    document.body.classList.toggle('has-banner', sample !== null);
     state.userTakeoff = null;
     state.selectedId = null;
     state.terrainCompare = null;
