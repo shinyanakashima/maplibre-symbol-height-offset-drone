@@ -42,7 +42,7 @@ map.addLayer({
 });
 ```
 
-実際にどの高さに置かれるかは、ソースの `src/symbol/symbol_elevation.ts` を読むのが早いです。
+実際にどの高さに置かれるかは、ソースの [`src/symbol/symbol_elevation.ts`](https://github.com/maplibre/maplibre-gl-js/blob/v6.19.0/src/symbol/symbol_elevation.ts#L21-L29) を読むのが早いです。
 
 ```ts
 export function getSymbolElevation(getElevation, x, y, heightOffset, heightAnchorGround) {
